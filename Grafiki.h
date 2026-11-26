@@ -6,6 +6,10 @@
 
 namespace kotki{
     constexpr std::string_view zwykly = R"*(
+    .-----------.             
+    |  OTWARTE  |
+    '-----------'
+
                    _  _/|
                    \` o o\
               __,.-"  =__T=
@@ -17,6 +21,9 @@ namespace kotki{
 
 
     constexpr std::string_view glaskany = R"*(
+    .-----------.             
+    |  OTWARTE  |
+    '-----------'
                    _  _/|    
                    \` v v\
               __,.-"  =__T=
@@ -27,6 +34,10 @@ namespace kotki{
     )*";
 
     constexpr std::string_view spiacy = R"*(
+    .-----------.             
+    | ZAMKNIETE |
+    '-----------'
+
                    _  _/|   Z
               ____ \` _ _\     Z
             ."     "  =__T=  Z     
@@ -36,6 +47,10 @@ namespace kotki{
     )*";
 
     constexpr std::string_view spiacy_poduszka = R"*(
+    .-----------.             
+    | ZAMKNIETE |
+    '-----------'
+
                    _  _/|   Z
               ____ \` _ _\     Z
             ."     "  =__T=  Z     
