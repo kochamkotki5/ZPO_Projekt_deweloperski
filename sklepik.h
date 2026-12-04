@@ -2,9 +2,12 @@
 #define SKLEPIK_H
 
 #include "Grafiki.h"
+
 #include <iostream>
 #include <memory>
 #include <vector>
+#include <string>
+#include <utility>
 
 struct Produkt{
     std::string nazwa;
@@ -57,23 +60,32 @@ public:
     }
 };
 
-Sklepik::Sklepik() : stan_{std::make_unique<Oczekiwanie>()} {}
+Sklepik::Sklepik() : stan_{std::make_unique<Oczekiwanie>()} {
+    asortyment_.push_back({"Ciasteczko z wróżbą", 3, 1});
+    asortyment_.push_back({"Tort czekoladowy", 12, 2});
+    asortyment_.push_back({"Sok malinowy", 8, 3});
+    asortyment_.push_back({"Ryba po grecku", 9, 4});
+    asortyment_.push_back({"Gołąbki w sosie", 10, 5});
+    asortyment_.push_back({"Poduszka", 20, 6});
+
+
+}
 
 void Sklepik::zaplac() { stan_->zaplac(*this); }
 void Sklepik::daj_produkt() { stan_->daj_produkt(*this); }
 void Sklepik::ustaw_stan(std::unique_ptr<Stan> s) { stan_ = std::move(s); }
-void Sklepik::glaskanie() {kotki::drukuj(kotki::yay); kotki::drukuj(kotki::menu); pieniadze_++;}
+void Sklepik::glaskanie() {kotki::drukuj(kotki::yay); kotki::drukujbezkasowania(kotki::menu); pieniadze_++;}
 void Sklepik::kup(int numer) {
     for(const auto& prod : asortyment_){
-        if(prod.numer != numer){
-            std::cout<<"Nie mam takiego produktu! Wybierz cos innego\n";
-        }
-        else{
+        if(prod.numer == numer){
             if(prod.cena > pieniadze_){
-                std::cout<<"Niestety nie masz wystarczajaco pieniedzy :(\n";
-            }
+                std::cout<<"Niestety nie masz wystarczająco pieniedzy :(\n";
+        }   
+        pieniadze_ = pieniadze_ - prod.cena;
+        std::cout<<"Dziękuję za zakup produktu "<<prod.nazwa<<"!!!\n";
         }
     }
+    std::cout<<"Nie mam takiego produktu! Wybierz cos innego\n";
 }
 
 void Oczekiwanie::zaplac(Sklepik& a) {
