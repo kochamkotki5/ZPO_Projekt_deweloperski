@@ -20,7 +20,7 @@ namespace kotki{
       )*";
 
 
-    constexpr std::string_view glaskany = R"*(
+    constexpr std::string_view yay = R"*(
     .-----------.             
     |  OTWARTE  |
     '-----------'
@@ -37,7 +37,6 @@ namespace kotki{
     .-----------.             
     |  OTWARTE  |
     '-----------'
-
                    _  _/|
                    \` - -\
               __,.-"  =__T=
@@ -45,7 +44,7 @@ namespace kotki{
       _    /   ,    \/\
      ((____|    )_-\ \_\
       `-----` `--`  `--``
-      )*";
+    )*";
 
 
     constexpr std::string_view spiacy = R"*(
@@ -73,11 +72,37 @@ namespace kotki{
         __|____))       /__                        
        (  `-----` ----'"   )
         "-----------------"
+    )*";
+
+    constexpr std::string_view menu = R"*(
+     ______________________________			
+    |                              |
+    |           _                  |
+    |     |\/| |_  |\ |  |  |      |
+    |     |  | |_  | \|  |__|      |
+    |                              |
+    |                              |
+    | 1. Ciasteczko z wróżbą----3$ |
+    | 2. Tort czekoladowy------12$ |
+    | 3. Sok malinowy-----------8$ |
+    | 4. Ryba po grecku---------9$ |
+    | 5. Gołąbki w sosie-------10$ |
+    | 6. Poduszka--------------20$ |
+    |                              |
+    |______________________________|
 
     )*";
 
+    inline void wyczysc() {
+    std::cout << "\033[2J\033[H"; 
+    }
+
     inline void drukuj(std::string_view obraz){
-        std::cout << obraz << '\n';
+    wyczysc();
+    std::cout << obraz << '\n';
+    }
+    inline void drukujbezkasowania(std::string_view obraz){
+    std::cout << obraz << '\n';
     }
 }
 
