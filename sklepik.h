@@ -4,7 +4,14 @@
 #include "Grafiki.h"
 #include <iostream>
 #include <memory>
+#include <vector>
 
+struct Produkt{
+    std::string nazwa;
+    int cena;
+    int numer;
+
+};
 
 class Sklepik;
 
@@ -13,6 +20,7 @@ public:
     virtual ~Stan() = default;
     virtual void zaplac(Sklepik& a) = 0;
     virtual void daj_produkt(Sklepik& a) = 0;
+
 };
 
 class Sklepik {                                      
@@ -21,8 +29,14 @@ public:
     void zaplac();
     void daj_produkt();
     void ustaw_stan(std::unique_ptr<Stan> s);
+    int pieniadze() const {return pieniadze_;}
+    void glaskanie();
+    void kup(int numer);
+
 private:
     std::unique_ptr<Stan> stan_;
+    int pieniadze_ = 0;
+    std::vector<Produkt> asortyment_;
 };
 
 class Oczekiwanie : public Stan {
@@ -48,11 +62,26 @@ Sklepik::Sklepik() : stan_{std::make_unique<Oczekiwanie>()} {}
 void Sklepik::zaplac() { stan_->zaplac(*this); }
 void Sklepik::daj_produkt() { stan_->daj_produkt(*this); }
 void Sklepik::ustaw_stan(std::unique_ptr<Stan> s) { stan_ = std::move(s); }
+void Sklepik::glaskanie() {kotki::drukuj(kotki::yay); kotki::drukuj(kotki::menu); pieniadze_++;}
+void Sklepik::kup(int numer) {
+    for(const auto& prod : asortyment_){
+        if(prod.numer != numer){
+            std::cout<<"Nie mam takiego produktu! Wybierz cos innego\n";
+        }
+        else{
+            if(prod.cena > pieniadze_){
+                std::cout<<"Niestety nie masz wystarczajaco pieniedzy :(\n";
+            }
+        }
+    }
+}
 
 void Oczekiwanie::zaplac(Sklepik& a) {
     kotki::drukuj(kotki::zwykly); 
     std::cout<<"Zapłacone!\n";
     a.ustaw_stan(std::make_unique<Oplacony>());
  }
+
+
 
  #endif
