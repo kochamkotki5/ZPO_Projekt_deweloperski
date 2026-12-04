@@ -33,6 +33,21 @@ namespace kotki{
       `-----` `--`  `--``
     )*";
 
+    constexpr std::string_view zdegustowany = R"*(
+    .-----------.             
+    |  OTWARTE  |
+    '-----------'
+
+                   _  _/|
+                   \` - -\
+              __,.-"  =__T=
+            ."        |
+      _    /   ,    \/\
+     ((____|    )_-\ \_\
+      `-----` `--`  `--``
+      )*";
+
+
     constexpr std::string_view spiacy = R"*(
     .-----------.             
     | ZAMKNIETE |
