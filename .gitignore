@@ -35,4 +35,11 @@
 *.out
 *.app
 
+# skompilowane binaria (fragment doradzony przez gemini)
+main
+sklep
+sklepik
+Grafiki
+build/
+
 # End of https://www.toptal.com/developers/gitignore/api/c++
