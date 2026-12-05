@@ -15,4 +15,4 @@ Wymagany kompilator wspierający C++17
 ### Rejestr użycia LLM
 | Plik / fragment | Narzędzie | Do czego użyto i jak zweryfikowano |
 | :--- | :--- | :---|
-| | |
+| .gitignore / Linia 38-43  | Gemini | Poprawa pliku .gitignore |
