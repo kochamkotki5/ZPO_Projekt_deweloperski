@@ -3,6 +3,7 @@
 
 #include "Grafiki.h"
 
+#include <cctype>
 #include <iostream>
 #include <memory>
 #include <vector>
@@ -35,6 +36,7 @@ public:
     int pieniadze() const {return pieniadze_;}
     void glaskanie();
     void kup(int numer);
+    void drukujpieniadz();
 
 private:
     std::unique_ptr<Stan> stan_;
@@ -70,29 +72,57 @@ Sklepik::Sklepik() : stan_{std::make_unique<Oczekiwanie>()} {
 
 
 }
-
+void Sklepik::drukujpieniadz() {
+    std::cout << "Twój portfel: " << pieniadze_ << "$\n\n";
+}
 void Sklepik::zaplac() { stan_->zaplac(*this); }
 void Sklepik::daj_produkt() { stan_->daj_produkt(*this); }
 void Sklepik::ustaw_stan(std::unique_ptr<Stan> s) { stan_ = std::move(s); }
-void Sklepik::glaskanie() {kotki::drukuj(kotki::yay); kotki::drukujbezkasowania(kotki::menu); pieniadze_++;}
+void Sklepik::glaskanie() {
+    kotki::drukuj(kotki::yay);
+    kotki::drukujbezkasowania(kotki::menu);
+    kotki::drukujpowitanie();
+    pieniadze_++;
+    drukujpieniadz();
+}
 void Sklepik::kup(int numer) {
     for(const auto& prod : asortyment_){
         if(prod.numer == numer){
             if(prod.cena > pieniadze_){
                 std::cout<<"Niestety nie masz wystarczająco pieniedzy :(\n";
+                return;
         }   
         pieniadze_ = pieniadze_ - prod.cena;
+        kotki::drukuj(kotki::zwykly);
+        kotki::drukujbezkasowania(kotki::menu);
+        kotki::drukujpowitanie();
+        drukujpieniadz();
         std::cout<<"Dziękuję za zakup produktu "<<prod.nazwa<<"!!!\n";
+        return;
         }
     }
-    std::cout<<"Nie mam takiego produktu! Wybierz cos innego\n";
+    std::cout<<"Nie mam takiego produktu! Wybierz coś innego\n";
 }
+
+
 
 void Oczekiwanie::zaplac(Sklepik& a) {
     kotki::drukuj(kotki::zwykly); 
     std::cout<<"Zapłacone!\n";
     a.ustaw_stan(std::make_unique<Oplacony>());
  }
+
+bool czy_liczba(std::string& napis){
+    if(napis.empty()){return false;}
+
+    for(unsigned char znak : napis){
+        if(!std::isdigit(znak)){
+            return false;
+        }
+
+    }
+    return true;
+}
 
 
 

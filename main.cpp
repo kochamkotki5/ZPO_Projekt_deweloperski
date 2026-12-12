@@ -1,17 +1,34 @@
 #include "Grafiki.h"
 #include "sklepik.h"
+#include <iostream>
+#include <string>
+
+
 
 int main() {
     Sklepik sklep;
     kotki::drukuj(kotki::zwykly);
     kotki::drukujbezkasowania(kotki::menu);
-    std::cout << "Cześć!!!!! Witam w moim sklepiku ^^\nMożesz mnie pogłaskać jak coś (Wpisz \"glaszcze kota\")\nJesli chcesz coś kupić to podaj mi numer produktu z menu!";
-    
+    kotki::drukujpowitanie();
+    sklep.drukujpieniadz();
     std::string linia;
+
+ 
     while (std::getline(std::cin, linia)) {
-    if (linia == "glaszcze kota") {
+    if(linia == "glaszcze kota") {
         sklep.glaskanie();
     } 
+    else if(linia == "kupuje"){
+        std::cout<< "Prosze wybierz pozycje z menu ^^\n";
+        std::string wpis;
+        if(std::getline(std::cin, wpis)){
+            if(czy_liczba(wpis)){
+                int numer = std::stoi(wpis);
+                sklep.kup(numer);
+            }
+        }
+    
+    }
     
 
     }

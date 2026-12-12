@@ -104,6 +104,11 @@ namespace kotki{
     inline void drukujbezkasowania(std::string_view obraz){
     std::cout << obraz << '\n';
     }
+
+    inline void drukujpowitanie(){
+      std::cout << "Cześć!!!!! Witam w moim sklepiku ^^\nMożesz mnie pogłaskać jak coś (Wpisz \"glaszcze kota\")\nJesli chcesz coś kupić to powiedz \"kupuje\", a w nastepnej linii podaj mi numer produktu z menu!\n\n";
+    
+    }
 }
 
 #endif
