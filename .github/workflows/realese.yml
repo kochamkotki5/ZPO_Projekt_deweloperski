@@ -1,0 +1,26 @@
+name: Wydanie paczki (Release)
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Pobranie kodu z repozytorium
+        uses: actions/checkout@v4
+
+      - name: Budowanie paczki z numerem wersji
+        run: |
+          g++ -std=c++17 -Wall -Wextra main.cpp -o ZPO_Projekt_deweloperski-${GITHUB_REF_NAME}
+          tar -czvf ZPO_Projekt_deweloperski-${GITHUB_REF_NAME}.tar.gz ZPO_Projekt_deweloperski-${GITHUB_REF_NAME}
+
+      - name: Publikacja na GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ZPO_Projekt_deweloperski-${{ github.ref_name }}.tar.gz

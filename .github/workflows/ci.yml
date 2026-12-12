@@ -1,0 +1,19 @@
+name: Testy i kompilacja
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pobranie kodu z repozytorium
+        uses: actions/checkout@v4
+
+      - name: Kompilacja programu
+        run: g++ -std=c++17 -Wall -Wextra main.cpp -o sklep
+
+      - name: Prosty test uruchomienia
+        run: printf "glaszcze kota\n0\n" | ./sklep
