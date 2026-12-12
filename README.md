@@ -16,3 +16,4 @@ Wymagany kompilator wspierający C++17
 | Plik / fragment | Narzędzie | Do czego użyto i jak zweryfikowano |
 | :--- | :--- | :---|
 | .gitignore / Linia 38-43  | Gemini | Poprawa pliku .gitignore |
+| .github | Gemini | Sworzenie testów i wydań, zweryfikowano poprzez sprawdzenie w internecie ogolnych wzorow na takie pipeliney | 
